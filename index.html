@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#10131c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hitachi">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone.png">
+<meta name="robots" content="noindex">
+<title>Hitachi</title>
+<style>
+  :root { --fond:#10131c; --carte:#1a1f2d; --carte2:#262d40; --txt:#eef1f8; --doux:#98a1b8; --acc:#ff8a3d; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:manipulation; -webkit-touch-callout:none; }
+  html,body { overscroll-behavior:none; -webkit-text-size-adjust:100%; }
+  body { margin:0 auto; max-width:460px; background:var(--fond); color:var(--txt); font-family:-apple-system,system-ui,Roboto,sans-serif; -webkit-user-select:none; user-select:none;
+    padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px); }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0; } #etat { font-size:13px; color:var(--doux); margin-top:3px; }
+  button { font:inherit; font-size:15px; color:var(--txt); background:var(--carte); border:0; border-radius:16px; min-height:54px; padding:0; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; transition:transform .08s,background .12s; }
+  button.appui { transform:scale(.95); background:var(--carte2); }
+  svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .marche { width:58px; height:58px; border-radius:50%; color:#ff7070; flex:none; } .marche.eteinte { background:#ff7070; color:#2a0505; }
+  body > :not(details) button { touch-action:none; } #etat { padding-right:10px; }
+  .l { display:grid; gap:10px; margin-top:12px; } .l2 { grid-template-columns:1fr 1fr; } .l3 { grid-template-columns:repeat(3,1fr); } .l4 { grid-template-columns:repeat(4,1fr); }
+  .rond { position:relative; width:min(76vw,290px); aspect-ratio:1; margin:18px auto; border-radius:50%; background:var(--carte); }
+  .rond button { position:absolute; width:34%; height:34%; min-height:0; background:none; border-radius:50%; color:var(--doux); }
+  .rond button svg { width:32px; height:32px; } .rond button.appui { background:var(--carte2); color:var(--acc); }
+  .h { top:0; left:33%; } .b { bottom:0; left:33%; } .g { left:0; top:33%; } .d { right:0; top:33%; }
+  .rond .ok { top:33%; left:33%; background:var(--acc); color:#241000; font-weight:700; font-size:19px; } .rond .ok.appui { background:#ffa566; color:#241000; }
+  .yt { background:#fff; color:#111; font-weight:700; } .yt.appui { background:#ddd; } .yt svg { stroke:none; width:30px; }
+  details { margin-top:14px; } summary { color:var(--doux); font-size:15px; padding:12px 2px; cursor:pointer; }
+  .chiffre { font-size:21px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Hitachi</h1><div id="etat" role="status">Connexion…</div></div>
+  <button class="marche" aria-label="Éteindre"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+</header>
+
+<div class="l l3">
+  <button data-t="retour"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3" transform="translate(0 -2)"/></svg>Retour</button>
+  <button data-t="accueil"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/></svg>Accueil</button>
+  <button data-t="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+</div>
+
+<div class="rond">
+  <button class="h" data-t="haut" data-r aria-label="Haut"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+  <button class="g" data-t="gauche" data-r aria-label="Gauche"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+  <button class="ok" data-t="ok">OK</button>
+  <button class="d" data-t="droite" data-r aria-label="Droite"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="b" data-t="bas" data-r aria-label="Bas"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+
+<div class="l l3">
+  <button data-t="volmoins" data-r aria-label="Baisser le son">Son −</button>
+  <button data-t="muet" id="muet">Muet</button>
+  <button data-t="volplus" data-r aria-label="Monter le son">Son +</button>
+</div>
+<div class="l l3">
+  <button data-t="recule" aria-label="Reculer"><svg viewBox="0 0 24 24"><path d="M11 6 4 12l7 6zM20 6l-7 6 7 6z"/></svg></button>
+  <button data-t="lecture" aria-label="Lecture ou pause"><svg viewBox="0 0 24 24"><path d="M5 5v14l8-7zM17 5v14M21 5v14"/></svg></button>
+  <button data-t="avance" aria-label="Avancer"><svg viewBox="0 0 24 24"><path d="m13 6 7 6-7 6zM4 6l7 6-7 6z"/></svg></button>
+</div>
+<div class="l"><button class="yt" data-a="youtube"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#f00"/><path d="m10 8.5 6 3.5-6 3.5z" fill="#fff"/></svg>YouTube</button></div>
+
+<details>
+  <summary>Chaînes, prises HDMI et réglages</summary>
+  <div class="l l3" style="margin-top:0"><button data-t="tele">Télé</button><button data-t="source">HDMI</button><button data-t="reglages">Réglages</button></div>
+  <div class="l l2"><button data-t="chmoins">Chaîne −</button><button data-t="chplus">Chaîne +</button></div>
+  <div class="l l3" id="chiffres"></div>
+</details>
+
+<script>
+const $ = q => document.querySelector(q);
+$('#chiffres').innerHTML = [1,2,3,4,5,6,7,8,9,'',0,''].map(n => n === '' ? '<span></span>' : `<button class="chiffre" data-t="n${n}">${n}</button>`).join('');
+const RELAIS = 'https://tele-hitachi.clims-xvyszd.workers.dev/';
+// Le code secret est après le # du lien : il n'est jamais envoyé à GitHub.
+let code = location.hash.slice(1); try { if (code) localStorage.codeHitachi = code; else code = localStorage.codeHitachi || ''; } catch {}
+if (code && !location.hash) history.replaceState(null, '', '#' + code);
+let file = Promise.resolve(), attente = 0, allumee = true, bascule = 0;
+const dit = m => { $('#etat').textContent = m; };
+function montre(e) {
+  if (!e) { dit('Pas de connexion internet'); return; }
+  if (e.erreur === 'code') { dit('Lien incomplet : ouvre le lien entier'); return; }
+  if (e.absente) { dit('Télé débranchée ou en train de démarrer'); return; }
+  allumee = e.allumee; $('.marche').classList.toggle('eteinte', !allumee); $('.marche').setAttribute('aria-label', allumee ? 'Éteindre' : 'Allumer');
+  $('#muet').textContent = e.muet ? 'Remettre' : 'Muet';
+  dit(e.acces === 'accord' ? 'Accepte la demande affichée sur la télé' : e.acces === 'ferme' ? 'Débogage désactivé sur la télé' : !e.allumee ? 'En veille, touche le bouton rouge pour allumer' : 'Allumée, son ' + (e.muet ? 'coupé' : e.volume));
+}
+async function appel(u, m) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+  try { const r = await fetch(RELAIS + u, { method: 'POST', body: code, signal: c.signal, cache: 'no-store', referrerPolicy: 'no-referrer' }), e = await r.json(); montre(e); if (r.status === 500 && e.acces === 'ok') dit('Touche non reçue, réessaie'); return r.ok; }
+  catch { montre(null); return false; } finally { clearTimeout(t); }
+}
+const envoie = u => { if (attente > 6) return; attente++; file = file.then(() => appel(u, 'POST')).finally(() => attente--); };
+function courant() {
+  if (Date.now() < bascule) return; const on = !allumee; bascule = Date.now() + 5000; dit(on ? 'Allumage…' : 'Extinction…');
+  envoie(on ? 'allumer' : 'eteindre'); file.finally(() => { bascule = 0; });
+}
+const action = b => b.classList.contains('marche') ? courant() : envoie(b.dataset.t ? 't/' + b.dataset.t : b.dataset.a);
+let rep;
+const fin = () => { clearTimeout(rep); clearInterval(rep); document.querySelectorAll('.appui').forEach(b => b.classList.remove('appui')); };
+// Boutons principaux : envoi des que le doigt touche. Dans le volet du bas : au clic, pour pouvoir faire defiler.
+document.addEventListener('pointerdown', ev => {
+  const b = ev.target.closest('button'); if (!b) return; fin(); b.classList.add('appui'); if (b.closest('details')) return;
+  action(b); if ('r' in b.dataset) rep = setTimeout(() => { rep = setInterval(() => { if (attente < 2) action(b); }, 130); }, 420);
+});
+document.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b && (b.closest('details') || ev.detail === 0)) action(b); });
+['pointerup', 'pointercancel', 'blur'].forEach(n => addEventListener(n, fin));
+document.addEventListener('contextmenu', e => e.preventDefault());
+const voir = () => { if (!document.hidden && !attente) appel('etat', 'GET'); };
+voir(); setInterval(voir, 4000); document.addEventListener('visibilitychange', () => { fin(); voir(); }); addEventListener('pageshow', voir);
+</script>
+</body>
+</html>
