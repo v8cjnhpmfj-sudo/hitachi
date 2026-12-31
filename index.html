@@ -32,7 +32,7 @@
   .rond .ok { top:33%; left:33%; background:var(--acc); color:#241000; font-weight:700; font-size:19px; } .rond .ok.appui { background:#ffa566; color:#241000; }
   .yt { background:#fff; color:#111; font-weight:700; } .yt.appui { background:#ddd; } .yt svg { stroke:none; width:30px; }
   details { margin-top:14px; } summary { color:var(--doux); font-size:15px; padding:12px 2px; cursor:pointer; }
-  .chiffre { font-size:21px; }
+  .chiffre { font-size:21px; } #bt.relie { color:#7db4ff; }
 </style>
 </head>
 <body>
@@ -66,6 +66,7 @@
   <button data-t="avance" aria-label="Avancer"><svg viewBox="0 0 24 24"><path d="m13 6 7 6-7 6zM4 6l7 6-7 6z"/></svg></button>
 </div>
 <div class="l l2"><button class="yt" data-a="youtube"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#f00"/><path d="m10 8.5 6 3.5-6 3.5z" fill="#fff"/></svg>YouTube</button><button class="yt" data-a="ytmusic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f00"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#fff" stroke-width="1.2"/><path d="m10.4 9.4 4.2 2.6-4.2 2.6z" fill="#fff"/></svg>YT Music</button></div>
+<div class="l"><button data-a="bluetooth" id="bt"><svg viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg><span>Connecter l'enceinte</span></button></div>
 
 <details>
   <summary>Chaînes, prises HDMI et réglages</summary>
@@ -89,6 +90,9 @@ function montre(e) {
   if (e.absente) { dit('Télé débranchée ou en train de démarrer'); return; }
   allumee = e.allumee; $('.marche').classList.toggle('eteinte', !allumee); $('.marche').setAttribute('aria-label', allumee ? 'Éteindre' : 'Allumer');
   $('#muet').textContent = e.muet ? 'Remettre' : 'Muet';
+  $('#bt').classList.toggle('relie', !!e.enceinte); $('#bt span').textContent = e.enceinte ? e.enceinte + ' connectée' : 'Connecter l\'enceinte';
+  if (e.bt === 'cherche') { dit('Connexion de l\'enceinte…'); setTimeout(voir, 1200); return; }
+  if (e.bt === 'absente') { dit('Enceinte introuvable : allume-la et réessaie'); return; }
   dit(e.acces === 'accord' ? 'Accepte la demande affichée sur la télé' : e.acces === 'ferme' ? 'Débogage désactivé sur la télé' : !e.allumee ? 'En veille, touche le bouton rouge pour allumer' : 'Allumée, son ' + (e.muet ? 'coupé' : e.volume));
 }
 async function appel(u, m) {
